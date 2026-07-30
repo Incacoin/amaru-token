@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaru — Token de lealtad real</title>
+<meta name="description" content="Amaru (AMARU) es el token de lealtad de Óleo Art Enzo y del taller Criptomonedas desde Cero en Yucatán. Sin pre-mint, sin especulación: se gana con compras y aprendizaje reales.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg: #10201B;
+    --bg-panel: #16241E;
+    --ink: #F5F1E6;
+    --ink-soft: #b9c4bd;
+    --teal: #4FCDAE;
+    --ochre: #E3A257;
+    --rule: rgba(245,241,230,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height:1.6;
+  }
+  a{ color:var(--teal); }
+  .wrap{ max-width: 880px; margin:0 auto; padding: 0 24px; }
+
+  header.site{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--rule);
+    position: sticky; top:0; background: rgba(16,32,27,0.92); backdrop-filter: blur(6px);
+    z-index: 10;
+  }
+  header.site .brand svg{ height:32px; width:auto; display:block; }
+  header.site nav{ display:flex; gap:22px; }
+  header.site nav a{
+    color: var(--ink-soft); text-decoration:none; font-size:0.86rem; letter-spacing:0.02em;
+  }
+  header.site nav a:hover{ color: var(--ochre); }
+
+  .eyebrow{
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ochre); font-weight: 600; margin: 0 0 10px;
+  }
+  h1,h2,h3{ font-family: "Iowan Old Style", Palatino, Georgia, serif; text-wrap:balance; }
+
+  .hero{ padding: 84px 0 64px; text-align:center; }
+  .hero .mark{ width:96px; height:96px; margin: 0 auto 28px; }
+  .hero h1{ font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 18px; }
+  .hero p{ color: var(--ink-soft); max-width: 56ch; margin: 0 auto; font-size:1.05rem; }
+  .hero .cta{ margin-top: 32px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding: 12px 22px; border-radius: 999px; text-decoration:none;
+    font-size:0.9rem; font-weight:600;
+  }
+  .btn.primary{ background: var(--ochre); color:#1b140a; }
+  .btn.ghost{ border: 1px solid var(--rule); color: var(--ink); }
+
+  section{ padding: 56px 0; border-top: 1px solid var(--rule); }
+  section h2{ font-size: 1.6rem; margin: 0 0 8px; }
+  section .lede{ color: var(--ink-soft); max-width: 62ch; margin: 0 0 34px; }
+
+  .twin{ display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 720px){ .twin{ grid-template-columns: 1fr; } }
+  .twin h3{ font-size:1.05rem; margin: 0 0 10px; color: var(--teal); }
+  .twin p{ color: var(--ink-soft); font-size:0.95rem; margin:0; }
+
+  table{ width:100%; border-collapse: collapse; font-size: 0.92rem; }
+  th,td{ text-align:left; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+  th{ color: var(--ink-soft); font-weight:600; font-size:0.78rem; letter-spacing:0.04em; text-transform:uppercase; }
+  td.num, th.num{ text-align:right; font-variant-numeric: tabular-nums; }
+  .example{
+    margin-top: 22px; padding: 18px 20px; border-radius: 12px; background: var(--bg-panel);
+    border: 1px solid var(--rule); color: var(--ink-soft); font-size:0.9rem;
+  }
+  .example strong{ color: var(--ink); }
+
+  .contract-card{
+    background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 16px;
+    padding: 28px; display:flex; flex-direction:column; gap:16px;
+  }
+  .kv{ display:flex; justify-content:space-between; gap: 16px; flex-wrap:wrap; font-size:0.9rem; }
+  .kv dt{ color: var(--ink-soft); }
+  .kv dd{ margin:0; font-variant-numeric: tabular-nums; text-align:right; word-break: break-all; }
+  code{ background: rgba(245,241,230,0.08); padding: 2px 6px; border-radius: 4px; font-size:0.85em; }
+
+  .facts{ display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:14px; }
+  .fact{ padding: 16px; border-radius:12px; background: var(--bg-panel); border:1px solid var(--rule); }
+  .fact .n{ font-size:1.3rem; font-weight:700; color: var(--ochre); font-variant-numeric: tabular-nums; }
+  .fact .l{ font-size:0.78rem; color: var(--ink-soft); margin-top:4px; }
+
+  .founder{ display:flex; gap: 22px; align-items:flex-start; flex-wrap:wrap; }
+  .founder .who{ flex:1 1 320px; color: var(--ink-soft); font-size:0.95rem; }
+  .founder .who strong{ color: var(--ink); }
+  .founder .links{ display:flex; flex-direction:column; gap:10px; min-width:220px; }
+  .founder .links a{
+    display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px;
+    background: var(--bg-panel); border:1px solid var(--rule); text-decoration:none; color:var(--ink);
+    font-size:0.88rem;
+  }
+
+  footer{
+    padding: 40px 24px; border-top: 1px solid var(--rule); text-align:center;
+    color: var(--ink-soft); font-size:0.82rem;
+  }
+  footer .fmark{ width:28px; height:28px; margin: 0 auto 14px; opacity:0.8; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <img src="logo-horizontal.svg" alt="Amaru" style="height:32px;width:auto;display:block;">
+  </div>
+  <nav>
+    <a href="#sobre">Sobre Amaru</a>
+    <a href="#ganar">Cómo ganar</a>
+    <a href="#contrato">Contrato</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="hero wrap">
+  <img class="mark" src="logo.svg" alt="Amaru">
+  <p class="eyebrow">AMARU · BEP-20 · BNB Smart Chain</p>
+  <h1>La lealtad que se gana, no se compra</h1>
+  <p>Amaru no es un token especulativo — es la moneda de lealtad de <strong>Óleo Art Enzo</strong>
+  y del taller <strong>Criptomonedas desde Cero</strong> en Yucatán. Se acumula con compras y
+  aprendizaje reales, y se canjea por descuentos reales. Sin preventa, sin supply pre-minteado.</p>
+  <div class="cta">
+    <a class="btn primary" href="#ganar">Cómo ganar AMARU</a>
+    <a class="btn ghost" href="#contrato">Ver el contrato</a>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="wrap">
+    <h2>Dos culturas, una serpiente</h2>
+    <p class="lede">El nombre y el símbolo no son decorativos — cuentan una coincidencia real entre dos civilizaciones.</p>
+    <div class="twin">
+      <div>
+        <h3>Amaru</h3>
+        <p>En la mitología andina, Amaru es la serpiente sagrada — guardiana de sabiduría y
+        transformación, presente en el imaginario inca y en culturas anteriores de los Andes.</p>
+      </div>
+      <div>
+        <h3>Kukulkán</h3>
+        <p>A miles de kilómetros, sin contacto entre ambos pueblos, la cultura maya de Yucatán
+        desarrolló su propia serpiente emplumada — Kukulkán — con el mismo papel simbólico.</p>
+      </div>
+    </div>
+    <div class="example" style="margin-top:28px;">
+      El logo de Amaru enrosca la serpiente como un uróboro, con el penacho emplumado de Kukulkán,
+      y cobija dentro del anillo una pequeña pirámide escalonada — la otra coincidencia real entre
+      Andes y Mesoamérica: ambas civilizaciones construyeron templos escalonados, cada una por su
+      cuenta.
+    </div>
+  </div>
+</section>
+
+<section id="ganar">
+  <div class="wrap">
+    <h2>Cómo se gana y se canjea</h2>
+    <p class="lede">Regla base: <strong style="color:var(--ink)">1 AMARU = $1 MXN</strong> de descuento al momento de canjear.</p>
+    <table>
+      <thead>
+        <tr><th>Acción</th><th class="num">AMARU ganados</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Comprar un cuadro ($4,000 MXN) — 5% en AMARU</td><td class="num">200</td></tr>
+        <tr><td>Inscribirse al taller ($2,000 MXN) — 5% en AMARU</td><td class="num">100</td></tr>
+        <tr><td>Completar los 3 días del taller (bono fijo)</td><td class="num">+50</td></tr>
+        <tr><td>Referir un cliente nuevo que compra un cuadro</td><td class="num">100</td></tr>
+        <tr><td>Referir un alumno nuevo que se inscribe al taller</td><td class="num">50</td></tr>
+      </tbody>
+    </table>
+    <div class="example">
+      <strong>Ejemplo:</strong> alguien compra un cuadro, toma el taller y lo termina → acumula
+      350 AMARU (200 + 100 + 50), equivalentes a $350 MXN de descuento en su siguiente compra —
+      casi 9% de un cuadro nuevo.
+      <br><br>
+      Canje mínimo: 100 AMARU acumulados. Los AMARU se entregan directamente a la wallet del
+      cliente por el dueño del contrato tras cada acción verificada.
+    </div>
+  </div>
+</section>
+
+<section id="contrato">
+  <div class="wrap">
+    <h2>El contrato</h2>
+    <p class="lede">Desplegado en mainnet, sin preventa ni supply inicial — el balance solo crece con actividad real.</p>
+    <div class="contract-card">
+      <dl class="kv">
+        <dt>Nombre / Ticker</dt><dd>Amaru (AMARU)</dd>
+      </dl>
+      <dl class="kv">
+        <dt>Red</dt><dd>BNB Smart Chain (mainnet)</dd>
+      </dl>
+      <dl class="kv">
+        <dt>Estándar</dt><dd>BEP-20 (OpenZeppelin ERC20 + Ownable)</dd>
+      </dl>
+      <dl class="kv">
+        <dt>Supply inicial</dt><dd>0 — mint solo por acción real, controlado por el propietario</dd>
+      </dl>
+      <dl class="kv">
+        <dt>Dirección del contrato</dt>
+        <dd><code>0xc02c698d7293eb587140e77c2af387aa50f8d12d</code></dd>
+      </dl>
+      <a class="btn ghost" style="align-self:flex-start;" href="https://bscscan.com/address/0xc02c698d7293eb587140e77c2af387aa50f8d12d" target="_blank" rel="noopener">Ver en BscScan →</a>
+    </div>
+    <div class="facts" style="margin-top:20px;">
+      <div class="fact"><div class="n">0%</div><div class="l">pre-minteado al owner</div></div>
+      <div class="fact"><div class="n">100%</div><div class="l">código fuente verificado</div></div>
+      <div class="fact"><div class="n">$1 MXN</div><div class="l">valor de canje por AMARU</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Quién está detrás</h2>
+    <div class="founder">
+      <div class="who">
+        <p><strong>Enzo Sánchez Carrillo</strong> — pinta y vende cuadros al óleo bajo
+        <strong>Óleo Art Enzo</strong>, e imparte el taller presencial <strong>"Criptomonedas
+        desde Cero"</strong> en Yucatán. Amaru nace de unir ambos: un token que sus propios
+        clientes y alumnos usan de verdad, no uno pensado para especular.</p>
+      </div>
+      <div class="links">
+        <a href="tel:+529971005145">📞 997 100 5145</a>
+        <a href="https://www.facebook.com/profile.php?id=100083845502621" target="_blank" rel="noopener">📘 Óleo Art Enzo en Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="fmark" src="logo.svg" alt="">
+  <div>Amaru (AMARU) · BEP-20 en BNB Smart Chain · <a href="https://bscscan.com/address/0xc02c698d7293eb587140e77c2af387aa50f8d12d">0xc02c...8d12d</a></div>
+</footer>
+
+</body>
+</html>
