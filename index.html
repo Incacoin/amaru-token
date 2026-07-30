@@ -76,6 +76,16 @@
   }
   .example strong{ color: var(--ink); }
 
+  .steps{ list-style:none; margin: 22px 0 0; padding: 0; display:flex; flex-direction:column; gap:14px; }
+  .steps li{ display:flex; gap:14px; align-items:flex-start; color: var(--ink-soft); font-size:0.92rem; line-height:1.5; }
+  .steps .num{
+    flex-shrink:0; width:26px; height:26px; border-radius:50%; margin-top:1px;
+    background: var(--bg-panel); border:1px solid var(--rule); color: var(--ochre);
+    font-weight:700; font-size:0.8rem; display:flex; align-items:center; justify-content:center;
+  }
+  .steps strong{ color: var(--ink); }
+  h3.sub-h{ font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size:1.05rem; margin: 32px 0 4px; color: var(--teal); }
+
   .contract-card{
     background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 16px;
     padding: 28px; display:flex; flex-direction:column; gap:16px;
@@ -183,6 +193,14 @@
       Canje mínimo: 100 AMARU acumulados. Los AMARU se entregan directamente a la wallet del
       cliente por el dueño del contrato tras cada acción verificada.
     </div>
+
+    <h3 class="sub-h">Cómo funciona el canje</h3>
+    <p class="lede" style="margin-bottom:8px;">El canje no es automático — lo gestiona Enzo directamente, como cualquier venta.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span>El cliente avisa que quiere canjear (o Enzo revisa su balance directo en BscScan con la dirección de su wallet).</span></li>
+      <li><span class="num">2</span><span>Se aplica el descuento correspondiente en la compra — 1 AMARU = $1 MXN, igual que cualquier venta normal.</span></li>
+      <li><span class="num">3</span><span>El cliente <strong>transfiere de vuelta</strong> los AMARU canjeados a la wallet del proyecto, para que no puedan volver a usarse.</span></li>
+    </ol>
   </div>
 </section>
 
